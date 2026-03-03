@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Free Fire Sensitivity Generator</title>
+<style>
+body {
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    background: #1c1c1c;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: auto;
+}
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    background: red;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: darkred;
+}
+.result {
+    margin-top: 15px;
+    background: #2a2a2a;
+    padding: 10px;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>AI Sensitivity Generator</h2>
+
+<input type="text" id="brand" placeholder="Enter Phone Brand">
+
+<select id="refresh">
+<option value="60">60 Hz</option>
+<option value="90">90 Hz</option>
+<option value="120">120 Hz</option>
+</select>
+
+<select id="skill">
+<option value="beginner">Beginner</option>
+<option value="pro">Pro</option>
+</select>
+
+<label>
+<input type="checkbox" id="gyro"> Gyroscope ON
+</label>
+
+<button onclick="generate()">Generate</button>
+
+<div class="result" id="output"></div>
+</div>
+
+<script>
+function generate() {
+
+let brand = document.getElementById("brand").value.toLowerCase();
+let refresh = parseInt(document.getElementById("refresh").value);
+let skill = document.getElementById("skill").value;
+let gyro = document.getElementById("gyro").checked;
+
+let base = 85;
+let brandFactor = 1.0;
+
+if (brand.includes("iphone")) brandFactor = 1.10;
+else if (brand.includes("samsung")) brandFactor = 1.08;
+else if (brand.includes("xiaomi") || brand.includes("poco")) brandFactor = 1.06;
+else if (brand.includes("realme") || brand.includes("oppo") || brand.includes("vivo")) brandFactor = 1.05;
+
+let refreshFactor = 1.0;
+if (refresh == 90) refreshFactor = 1.03;
+if (refresh == 120) refreshFactor = 1.06;
+
+let skillFactor = skill == "pro" ? 1.02 : 1.0;
+
+let general = Math.floor(base * brandFactor * refreshFactor * skillFactor);
+let redDot = general - 5;
+let scope2x = general - 10;
+let scope4x = general - 18;
+let awm = general - 35;
+
+if (gyro) {
+    scope2x += 5;
+    scope4x += 5;
+    awm += 5;
+}
+
+document.getElementById("output").innerHTML =
+"General: " + general + "<br>" +
+"Red Dot: " + redDot + "<br>" +
+"2x Scope: " + scope2x + "<br>" +
+"4x Scope: " + scope4x + "<br>" +
+"AWM Scope: " + awm;
+
+}
+</script>
+
+</body>
+</html>
